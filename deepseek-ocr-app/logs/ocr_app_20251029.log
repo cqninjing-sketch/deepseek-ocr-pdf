@@ -1,0 +1,1363 @@
+2025-10-29 11:14:13,305 - __main__ - INFO - ============================================================
+2025-10-29 11:14:13,305 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 11:14:13,305 - __main__ - INFO - ============================================================
+2025-10-29 11:14:13,305 - __main__ - INFO - ============================================================
+2025-10-29 11:14:13,305 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 11:14:13,305 - __main__ - INFO - ============================================================
+2025-10-29 11:14:13,305 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 11:14:13,305 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 11:14:13,305 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 11:14:13,305 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 11:14:13,306 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 11:14:13,306 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 11:14:13,306 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 11:14:13,306 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 11:14:13,306 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 11:14:13,306 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 11:14:13,306 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 11:14:13,366 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 11:14:13,439 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 11:14:13,470 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 11:14:14,534 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 11:23:27,810 - __main__ - INFO - 
+============================================================
+2025-10-29 11:23:27,810 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 11:23:27,810 - __main__ - INFO - ============================================================
+2025-10-29 11:23:27,810 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 11:23:27,811 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 11:23:27,811 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 11:23:27,811 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 11:23:27,811 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 11:23:27,812 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 11:23:27,812 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 11:23:27,812 - __main__ - INFO - 开始加载模型...
+2025-10-29 11:23:27,813 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 11:23:28,013 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 6fcdeb1d-1e6e-4985-8733-71367ed7f8ab)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:23:28,014 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 11:23:29,184 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 025ea3e3-7425-4711-930d-f6f73486b25a)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:23:29,184 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 11:23:31,366 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 85416cb9-e5c6-4a8a-a274-60c35231f4b2)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:23:31,366 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 11:23:35,555 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 66fbea3a-309c-44d3-90aa-a32dd24b46f1)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:23:35,556 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 11:23:43,749 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 849c5e38-c3db-4213-a44b-7a756fd26a8b)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:23:43,750 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 11:23:51,901 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 768ea882-88bd-4ad1-940a-1864af0b12f6)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:23:52,034 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: d67bd439-3e31-4b23-81e0-2d81e65609dc)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:23:52,035 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 11:23:53,197 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 930758c5-75e9-4f8f-baa0-c0fb507dbca2)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:23:53,197 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 11:23:55,386 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 7c85ca3e-536c-4541-b4bf-b48c63bbbc3d)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:23:55,386 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 11:23:59,535 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 51ea6dda-28ae-48f8-ada1-fcdcc6df1a72)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:23:59,536 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 11:24:08,441 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 8c595c14-8d3a-46ae-baa2-2624b178f540)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/config.json
+2025-10-29 11:24:08,442 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 11:24:09,594 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 39446f22-65a0-4d81-9061-284d492a8a6e)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/config.json
+2025-10-29 11:24:09,595 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 11:24:11,739 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: dcfe8fbc-686b-49a1-9849-b2c3f86ac80e)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/config.json
+2025-10-29 11:24:11,740 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 11:24:15,897 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: e0c50a6b-5c23-42ff-aff2-ac46ac188842)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/config.json
+2025-10-29 11:24:15,897 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 11:24:24,052 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: d3e9a89c-5849-46ab-97df-44756cf7f9f5)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/config.json
+2025-10-29 11:24:24,052 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 11:24:32,208 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: fe50c1ac-4cea-49fb-a1c3-0cedfa951f9e)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/config.json
+2025-10-29 11:24:32,209 - modules.model_manager - ERROR - ❌ 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 11:24:32,209 - __main__ - ERROR - ❌ 推理失败：模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/retry.py", line 474, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1543, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 302, in _request_wrapper
+    return _request_wrapper(method=method, url=next_url, follow_relative_redirects=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 325, in http_backoff
+    raise err
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 659, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: (ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: fe50c1ac-4cea-49fb-a1c3-0cedfa951f9e)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 403, in cached_file
+    resolved_file = hf_hub_download(
+                    ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1007, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1114, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1658, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 77, in load_model
+    self.tokenizer = AutoTokenizer.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 877, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1017, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 574, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 633, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 446, in cached_file
+    raise EnvironmentError(
+OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 146, in ocr_inference
+    load_model_if_needed()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 89, in load_model_if_needed
+    model_manager.load_model()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 150, in load_model
+    raise Exception(f"模型加载失败: {str(e)}")
+Exception: 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 11:36:53,508 - __main__ - INFO - 
+============================================================
+2025-10-29 11:36:53,508 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 11:36:53,508 - __main__ - INFO - ============================================================
+2025-10-29 11:36:53,508 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 11:36:53,509 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 11:36:53,509 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 11:36:53,509 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 11:36:53,509 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 11:36:53,509 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 11:36:53,509 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 11:36:53,510 - __main__ - INFO - 开始加载模型...
+2025-10-29 11:36:53,510 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 11:36:53,783 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: dc28c96e-aca2-4a29-b941-4abca89c243a)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:36:53,783 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 11:36:54,952 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 0b5105cf-b7de-490f-9b54-c4e9cbc48bca)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:36:54,953 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 11:36:57,119 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 3bcd1e54-7089-4ac0-94ad-6a89cf62aaf1)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:36:57,119 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 11:37:01,296 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 77898108-aa52-4754-b7be-a6388dfe9b8c)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:37:01,296 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 11:37:09,464 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 8eb4b9f7-2840-41c9-8e40-d996a291f408)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:37:09,464 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 11:37:17,609 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: bf2a553b-6f1f-41b3-a3c0-e5a7ae783f27)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 11:37:17,746 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 008f04a4-b1a7-43a1-a623-579e9938c6e6)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:37:17,746 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 11:37:18,889 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 77f3b961-def1-4972-ab0a-18c5659568db)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:37:18,890 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 11:37:21,038 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: d3bbc682-8726-4142-8144-b4be1f713282)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:37:21,038 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 11:37:25,176 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 395c39ca-8765-4c43-86fe-7feb16a9b9bc)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:37:25,177 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 11:37:33,317 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 388d4b63-0724-461b-a1a8-04710acb4118)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:37:33,317 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 11:37:41,460 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 0eb0fc99-8d7b-454d-b02e-c8c63f3232ee)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 11:37:41,467 - modules.model_manager - ERROR - ❌ 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 11:37:41,467 - __main__ - ERROR - ❌ 推理失败：模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/retry.py", line 474, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1543, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 325, in http_backoff
+    raise err
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 659, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: (ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 0eb0fc99-8d7b-454d-b02e-c8c63f3232ee)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 403, in cached_file
+    resolved_file = hf_hub_download(
+                    ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1007, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1114, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1658, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 77, in load_model
+    self.tokenizer = AutoTokenizer.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 877, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1017, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 574, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 633, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 446, in cached_file
+    raise EnvironmentError(
+OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 146, in ocr_inference
+    load_model_if_needed()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 89, in load_model_if_needed
+    model_manager.load_model()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 150, in load_model
+    raise Exception(f"模型加载失败: {str(e)}")
+Exception: 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 11:39:57,391 - __main__ - INFO - ============================================================
+2025-10-29 11:39:57,391 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 11:39:57,391 - __main__ - INFO - ============================================================
+2025-10-29 11:39:57,391 - __main__ - INFO - ============================================================
+2025-10-29 11:39:57,391 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 11:39:57,391 - __main__ - INFO - ============================================================
+2025-10-29 11:39:57,391 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 11:39:57,391 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 11:39:57,391 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 11:39:57,391 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 11:39:57,391 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 11:39:57,391 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 11:39:57,391 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 11:39:57,391 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 11:39:57,391 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 11:39:57,391 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 11:39:57,392 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 11:39:57,433 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 11:39:57,485 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 11:39:57,514 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 11:39:58,779 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 12:08:41,004 - __main__ - INFO - 
+============================================================
+2025-10-29 12:08:41,005 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:08:41,005 - __main__ - INFO - ============================================================
+2025-10-29 12:08:41,005 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:08:41,006 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:08:41,006 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:08:41,007 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:08:41,007 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:08:41,008 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:08:41,008 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:08:41,008 - __main__ - INFO - 开始加载模型...
+2025-10-29 12:08:41,008 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 12:08:41,491 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 8aa8e7a6-649b-4ae7-8e0c-bb1cf1306f45)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:08:41,492 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 12:08:42,669 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: de333e56-bf48-4ff5-a881-6bbfbfec93e2)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:08:42,669 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 12:08:44,845 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: f67b33eb-d8c7-4627-9a4f-0c6b1e936859)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:08:44,845 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 12:08:49,007 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 949a687a-f3b5-439e-b084-08ce0e7197f6)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:08:49,008 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 12:08:57,635 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 1591f1c1-2281-49e5-9da7-247121339659)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/tokenizer_config.json
+2025-10-29 12:08:57,635 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 12:08:58,799 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: f50ef394-3fb1-4544-a875-b145dd3b2633)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/tokenizer_config.json
+2025-10-29 12:08:58,799 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 12:09:00,974 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: ca1c9fda-17ba-49fc-a6c2-da23b2086867)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/tokenizer_config.json
+2025-10-29 12:09:00,974 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 12:09:05,112 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 3e86c684-fbb3-4061-909f-e01a591d7a09)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/tokenizer_config.json
+2025-10-29 12:09:05,113 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 12:09:13,259 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 1f43cdcd-8bff-4776-a03f-5d5db1410241)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/tokenizer_config.json
+2025-10-29 12:09:13,260 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 12:09:21,404 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: d8da979e-e957-4a6b-ab27-e6dc2e84ebe5)')' thrown while requesting HEAD https://huggingface.co/api/resolve-cache/models/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/tokenizer_config.json
+2025-10-29 12:09:21,542 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 251c9ea6-8c77-45de-a829-76bb7a91b485)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:09:21,543 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 12:09:22,688 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 97aa6c2d-5a16-4340-b8cc-cbc2fbb8b3fb)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:09:22,689 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 12:09:24,834 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 14f93600-8cd2-493a-a9d3-b26d53ef0a81)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:09:24,835 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 12:09:28,971 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 1a359d2d-453f-4e80-b253-b8e63ba6c4d6)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:09:28,972 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 12:09:37,111 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: af4b32e9-35f8-4497-b937-87720fac9542)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:09:37,112 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 12:09:45,252 - huggingface_hub.utils._http - WARNING - '(ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 18a32917-0efc-4a51-831b-ab043c8577a6)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:09:45,253 - modules.model_manager - ERROR - ❌ 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 12:09:45,253 - __main__ - ERROR - ❌ 推理失败：模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/retry.py", line 474, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 790, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 969, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 480, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 524, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1543, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 325, in http_backoff
+    raise err
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 659, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: (ProtocolError('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer')), '(Request ID: 18a32917-0efc-4a51-831b-ab043c8577a6)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 403, in cached_file
+    resolved_file = hf_hub_download(
+                    ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1007, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1114, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1658, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 77, in load_model
+    self.tokenizer = AutoTokenizer.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 877, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1017, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 574, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 633, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 446, in cached_file
+    raise EnvironmentError(
+OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 146, in ocr_inference
+    load_model_if_needed()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 89, in load_model_if_needed
+    model_manager.load_model()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 150, in load_model
+    raise Exception(f"模型加载失败: {str(e)}")
+Exception: 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 12:16:04,530 - __main__ - INFO - ============================================================
+2025-10-29 12:16:04,530 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 12:16:04,530 - __main__ - INFO - ============================================================
+2025-10-29 12:16:04,530 - __main__ - INFO - ============================================================
+2025-10-29 12:16:04,530 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 12:16:04,530 - __main__ - INFO - ============================================================
+2025-10-29 12:16:04,530 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 12:16:04,530 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 12:16:04,530 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 12:16:04,530 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 12:16:04,530 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 12:16:04,530 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 12:16:04,530 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 12:16:04,530 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 12:16:04,530 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 12:16:04,530 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 12:16:04,530 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 12:16:04,570 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 12:16:04,631 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 12:16:04,662 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 12:16:05,661 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 12:16:40,141 - __main__ - INFO - 
+============================================================
+2025-10-29 12:16:40,141 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:16:40,141 - __main__ - INFO - ============================================================
+2025-10-29 12:16:40,142 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:16:40,143 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:16:40,143 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:16:40,143 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:16:40,143 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:16:40,143 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:16:40,143 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:16:40,145 - __main__ - INFO - 开始加载模型...
+2025-10-29 12:16:40,145 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 12:17:00,150 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e54bc80>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 63397be0-8fdc-456a-9180-effe8c31133a)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:17:00,151 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 12:17:21,164 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e5492b0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: d983ef31-11e1-49fb-ab3d-6e27793b66e1)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:17:21,165 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 12:17:43,177 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e549d30>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 0de20954-9a36-4202-b133-32669946c80a)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:17:43,178 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 12:18:07,190 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10ebdd250>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 1ea2380f-44c4-486c-bd7b-9442ff5b31f1)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:18:07,191 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 12:18:35,197 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e501e50>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: adef2856-c64a-45db-8da7-fe471b5c49e8)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:18:35,198 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 12:19:03,202 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e501370>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: e2b20601-48dc-419f-a378-f7cc9ca40700)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:19:23,207 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e502960>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 434b2694-8254-4955-9ee2-47dd7f002c4e)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:19:23,207 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 12:19:44,247 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e502c60>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 8bf3ebfb-3381-4336-9de1-d40649cd89da)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:19:44,247 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 12:20:06,259 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e5034a0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 711f1e49-1f50-4497-a78a-ec63072bf91f)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:20:06,260 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 12:20:30,271 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e503ec0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: f88a2066-dc65-4510-86e6-25d971341353)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:20:30,272 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 12:20:58,308 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10ebddb50>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 5516ce6b-2ddd-4873-85fa-86579bc4c97b)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:20:58,309 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 12:21:26,320 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e54bbc0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 23b76f0f-714c-4ecf-9fe1-06a1a7599096)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/config.json
+2025-10-29 12:21:26,321 - modules.model_manager - ERROR - ❌ 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 12:21:26,322 - __main__ - ERROR - ❌ 推理失败：模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 753, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connection.py", line 207, in _new_conn
+    raise ConnectTimeoutError(
+urllib3.exceptions.ConnectTimeoutError: (<urllib3.connection.HTTPSConnection object at 0x10e54bbc0>, 'Connection to huggingface.co timed out. (connect timeout=10)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e54bbc0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1543, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1460, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 283, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 306, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 325, in http_backoff
+    raise err
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 306, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/requests/adapters.py", line 665, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10e54bbc0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 23b76f0f-714c-4ecf-9fe1-06a1a7599096)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 403, in cached_file
+    resolved_file = hf_hub_download(
+                    ^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1007, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1114, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1658, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 77, in load_model
+    self.tokenizer = AutoTokenizer.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 877, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1017, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 574, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/configuration_utils.py", line 633, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/transformers/utils/hub.py", line 446, in cached_file
+    raise EnvironmentError(
+OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 146, in ocr_inference
+    load_model_if_needed()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 89, in load_model_if_needed
+    model_manager.load_model()
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/model_manager.py", line 150, in load_model
+    raise Exception(f"模型加载失败: {str(e)}")
+Exception: 模型加载失败: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like deepseek-ai/DeepSeek-OCR is not the path to a directory containing a file named config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+2025-10-29 12:28:42,917 - __main__ - INFO - ============================================================
+2025-10-29 12:28:42,917 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 12:28:42,917 - __main__ - INFO - ============================================================
+2025-10-29 12:28:42,917 - __main__ - INFO - ============================================================
+2025-10-29 12:28:42,917 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 12:28:42,917 - __main__ - INFO - ============================================================
+2025-10-29 12:28:42,917 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 12:28:42,917 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 12:28:42,917 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 12:28:42,917 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 12:28:42,917 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 12:28:42,917 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 12:28:42,917 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 12:28:42,917 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 12:28:42,917 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 12:28:42,917 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 12:28:42,917 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 12:28:42,957 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 12:28:43,017 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 12:28:43,050 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 12:28:44,009 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 12:28:53,882 - __main__ - INFO - 
+============================================================
+2025-10-29 12:28:53,882 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:28:53,882 - __main__ - INFO - ============================================================
+2025-10-29 12:28:53,883 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:28:53,884 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:28:53,884 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:28:53,884 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:28:53,884 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:28:53,885 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:28:53,885 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:28:53,885 - __main__ - INFO - 开始加载模型...
+2025-10-29 12:28:53,885 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 12:29:13,891 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x114c4b800>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 651fc309-30fa-445d-8566-098cb94b4c2e)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:29:13,892 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2025-10-29 12:29:34,901 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x114c14e00>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 6a9d9729-9be3-49cf-874a-6450a18e7157)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:29:34,902 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2025-10-29 12:29:56,984 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x114c15e80>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 1c4fd102-55b1-4b9d-aa36-70f633335950)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:29:56,985 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2025-10-29 12:30:20,997 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x11510d100>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: dfaa9d28-e20a-407d-8ada-ed2cd6a895bb)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:30:20,999 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2025-10-29 12:30:49,041 - huggingface_hub.utils._http - WARNING - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x101015ee0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 5f466a99-a43c-4c9b-bff4-fbe76a68180a)')' thrown while requesting HEAD https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/main/tokenizer_config.json
+2025-10-29 12:30:49,042 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 5/5].
+2025-10-29 12:31:39,270 - __main__ - INFO - ============================================================
+2025-10-29 12:31:39,270 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 12:31:39,270 - __main__ - INFO - ============================================================
+2025-10-29 12:31:39,270 - __main__ - INFO - ============================================================
+2025-10-29 12:31:39,270 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 12:31:39,270 - __main__ - INFO - ============================================================
+2025-10-29 12:31:39,271 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 12:31:39,271 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 12:31:39,271 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 12:31:39,271 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 12:31:39,271 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 12:31:39,271 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 12:31:39,271 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 12:31:39,271 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 12:31:39,271 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 12:31:39,271 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 12:31:39,271 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 12:31:39,314 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 12:31:39,386 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 12:31:39,391 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 12:31:40,257 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 12:31:46,601 - __main__ - INFO - 
+============================================================
+2025-10-29 12:31:46,601 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:31:46,602 - __main__ - INFO - ============================================================
+2025-10-29 12:31:46,602 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:31:46,603 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:31:46,603 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:31:46,603 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:31:46,603 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:31:46,603 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:31:46,603 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:31:46,604 - __main__ - INFO - 开始加载模型...
+2025-10-29 12:31:46,604 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 12:31:51,270 - modules.model_manager - INFO - 分词器加载成功
+2025-10-29 12:31:51,270 - modules.model_manager - INFO - 开始加载模型...
+2025-10-29 12:40:52,904 - modules.model_manager - INFO - 模型加载成功
+2025-10-29 12:40:52,916 - modules.model_manager - INFO - 转换模型数据类型为 torch.float32...
+2025-10-29 12:40:52,927 - modules.model_manager - INFO - 所有模型参数已转换为 float32
+2025-10-29 12:40:52,927 - modules.model_manager - INFO - 将模型移动到 cpu 设备...
+2025-10-29 12:40:52,935 - modules.model_manager - INFO - 模型设备和数据类型设置完成
+2025-10-29 12:40:52,936 - modules.model_manager - INFO - ✅ 模型加载完成！
+2025-10-29 12:40:52,936 - __main__ - INFO - 模型加载完成
+2025-10-29 12:40:52,936 - modules.ocr_engine - INFO - OCR推理引擎初始化完成
+2025-10-29 12:40:52,936 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:40:52,936 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 12:40:52,936 - modules.ocr_engine - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:40:52,936 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 12:40:52,936 - modules.ocr_engine - INFO - 分辨率参数: base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:40:52,942 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmptv06f_ar.jpg
+2025-10-29 12:40:52,942 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpb_pvw1jm
+2025-10-29 12:40:52,942 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 12:40:52,967 - modules.ocr_engine - ERROR - ❌ OCR推理失败: Torch not compiled with CUDA enabled
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/ocr_engine.py", line 88, in infer
+    result_text = model.infer(
+                  ^^^^^^^^^^^^
+  File "/Users/mingsun/.cache/huggingface/modules/transformers_modules/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/modeling_deepseekocr.py", line 935, in infer
+    input_ids.unsqueeze(0).cuda(),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/torch/cuda/__init__.py", line 310, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+2025-10-29 12:40:52,968 - __main__ - ERROR - ❌ 推理失败：OCR推理失败: Torch not compiled with CUDA enabled
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/ocr_engine.py", line 88, in infer
+    result_text = model.infer(
+                  ^^^^^^^^^^^^
+  File "/Users/mingsun/.cache/huggingface/modules/transformers_modules/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/modeling_deepseekocr.py", line 935, in infer
+    input_ids.unsqueeze(0).cuda(),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/torch/cuda/__init__.py", line 310, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 152, in ocr_inference
+    result_text, inference_time, num_tokens = ocr_engine.infer(
+                                              ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/ocr_engine.py", line 137, in infer
+    raise RuntimeError(f"OCR推理失败: {str(e)}")
+RuntimeError: OCR推理失败: Torch not compiled with CUDA enabled
+2025-10-29 12:42:30,379 - __main__ - INFO - ============================================================
+2025-10-29 12:42:30,380 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 12:42:30,380 - __main__ - INFO - ============================================================
+2025-10-29 12:42:30,380 - __main__ - INFO - ============================================================
+2025-10-29 12:42:30,380 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 12:42:30,380 - __main__ - INFO - ============================================================
+2025-10-29 12:42:30,380 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 12:42:30,380 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 12:42:30,380 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 12:42:30,380 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 12:42:30,380 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 12:42:30,380 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 12:42:30,380 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 12:42:30,380 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 12:42:30,380 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 12:42:30,380 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 12:42:30,380 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 12:42:30,422 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 12:42:30,478 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 12:42:30,509 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 12:42:31,613 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 12:42:41,059 - __main__ - INFO - 
+============================================================
+2025-10-29 12:42:41,059 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:42:41,059 - __main__ - INFO - ============================================================
+2025-10-29 12:42:41,059 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:42:41,061 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:42:41,061 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:42:41,061 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:42:41,062 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:42:41,062 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:42:41,062 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:42:41,063 - __main__ - INFO - 开始加载模型...
+2025-10-29 12:42:41,063 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 12:42:42,047 - modules.model_manager - INFO - 分词器加载成功
+2025-10-29 12:42:42,047 - modules.model_manager - INFO - 开始加载模型...
+2025-10-29 12:42:47,254 - modules.model_manager - INFO - 模型加载成功
+2025-10-29 12:42:47,266 - modules.model_manager - INFO - 转换模型数据类型为 torch.float32...
+2025-10-29 12:42:47,275 - modules.model_manager - INFO - 所有模型参数已转换为 float32
+2025-10-29 12:42:47,276 - modules.model_manager - INFO - 将模型移动到 cpu 设备...
+2025-10-29 12:42:47,284 - modules.model_manager - INFO - 模型设备和数据类型设置完成
+2025-10-29 12:42:47,284 - modules.model_manager - INFO - ✅ 模型加载完成！
+2025-10-29 12:42:47,284 - __main__ - INFO - 模型加载完成
+2025-10-29 12:42:47,285 - modules.ocr_engine - INFO - OCR推理引擎初始化完成
+2025-10-29 12:42:47,285 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:42:47,285 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 12:42:47,285 - modules.ocr_engine - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:42:47,285 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 12:42:47,285 - modules.ocr_engine - INFO - 分辨率参数: base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:42:47,291 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpfu3q1mnl.jpg
+2025-10-29 12:42:47,291 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmp0ypi158c
+2025-10-29 12:42:47,291 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 12:42:47,316 - modules.ocr_engine - ERROR - ❌ OCR推理失败: Torch not compiled with CUDA enabled
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/ocr_engine.py", line 88, in infer
+    result_text = model.infer(
+                  ^^^^^^^^^^^^
+  File "/Users/mingsun/.cache/huggingface/modules/transformers_modules/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/modeling_deepseekocr.py", line 935, in infer
+    input_ids.unsqueeze(0).cuda(),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/torch/cuda/__init__.py", line 310, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+2025-10-29 12:42:47,317 - __main__ - ERROR - ❌ 推理失败：OCR推理失败: Torch not compiled with CUDA enabled
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/ocr_engine.py", line 88, in infer
+    result_text = model.infer(
+                  ^^^^^^^^^^^^
+  File "/Users/mingsun/.cache/huggingface/modules/transformers_modules/deepseek-ai/DeepSeek-OCR/2c968b433af61a059311cbf8997765023806a24d/modeling_deepseekocr.py", line 935, in infer
+    input_ids.unsqueeze(0).cuda(),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/miniconda3/envs/deepseek-ocr/lib/python3.12/site-packages/torch/cuda/__init__.py", line 310, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/gradio_ocr_app.py", line 152, in ocr_inference
+    result_text, inference_time, num_tokens = ocr_engine.infer(
+                                              ^^^^^^^^^^^^^^^^^
+  File "/Users/mingsun/workspace/deepseekocrGradio/gradio_app/modules/ocr_engine.py", line 137, in infer
+    raise RuntimeError(f"OCR推理失败: {str(e)}")
+RuntimeError: OCR推理失败: Torch not compiled with CUDA enabled
+2025-10-29 12:47:06,726 - __main__ - INFO - ============================================================
+2025-10-29 12:47:06,726 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 12:47:06,726 - __main__ - INFO - ============================================================
+2025-10-29 12:47:06,726 - __main__ - INFO - ============================================================
+2025-10-29 12:47:06,726 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 12:47:06,726 - __main__ - INFO - ============================================================
+2025-10-29 12:47:06,726 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 12:47:06,726 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 12:47:06,726 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 12:47:06,726 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 12:47:06,726 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 12:47:06,726 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 12:47:06,726 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 12:47:06,726 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 12:47:06,726 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 12:47:06,726 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 12:47:06,726 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 12:47:06,767 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 12:47:06,820 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 12:47:06,855 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 12:47:07,884 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 12:47:13,485 - __main__ - INFO - 
+============================================================
+2025-10-29 12:47:13,486 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:47:13,486 - __main__ - INFO - ============================================================
+2025-10-29 12:47:13,486 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:47:13,487 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:47:13,487 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:47:13,487 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:47:13,487 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:47:13,487 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:47:13,487 - modules.image_processor - INFO - 分辨率模式: Base -> base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:47:13,488 - __main__ - INFO - 开始加载模型...
+2025-10-29 12:47:13,488 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 12:47:14,692 - modules.model_manager - INFO - 分词器加载成功
+2025-10-29 12:47:14,692 - modules.model_manager - INFO - 开始加载模型...
+2025-10-29 12:47:20,043 - modules.model_manager - INFO - 模型加载成功
+2025-10-29 12:47:20,054 - modules.model_manager - INFO - 转换模型数据类型为 torch.float32...
+2025-10-29 12:47:20,065 - modules.model_manager - INFO - 所有模型参数已转换为 float32
+2025-10-29 12:47:20,065 - modules.model_manager - INFO - 将模型移动到 cpu 设备...
+2025-10-29 12:47:20,074 - modules.model_manager - INFO - 模型设备和数据类型设置完成
+2025-10-29 12:47:20,074 - modules.model_manager - INFO - ✅ 模型加载完成！
+2025-10-29 12:47:20,074 - __main__ - INFO - 模型加载完成
+2025-10-29 12:47:20,074 - modules.ocr_engine - INFO - OCR推理引擎初始化完成
+2025-10-29 12:47:20,075 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:47:20,075 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 12:47:20,075 - modules.ocr_engine - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:47:20,075 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 12:47:20,075 - modules.ocr_engine - INFO - 分辨率参数: base_size=1024, image_size=1024, crop_mode=False
+2025-10-29 12:47:20,080 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpivlipxm3.jpg
+2025-10-29 12:47:20,080 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmp8dic0h0w
+2025-10-29 12:47:20,080 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 12:47:38,314 - modules.ocr_engine - INFO - ✅ 推理完成！
+2025-10-29 12:47:38,314 - modules.ocr_engine - INFO - 推理时间: 18.23秒
+2025-10-29 12:47:38,314 - modules.ocr_engine - INFO - 生成文本长度: 2330字符
+2025-10-29 12:47:38,314 - modules.ocr_engine - INFO - 估算Token数: 582
+2025-10-29 12:47:38,314 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:47:38,316 - modules.result_processor - INFO - 成功提取0个边界框
+2025-10-29 12:47:38,316 - modules.result_processor - INFO - 解析结果: 检测到0个边界框
+2025-10-29 12:47:38,316 - modules.result_processor - INFO - 文本结果已保存至: /Users/mingsun/workspace/deepseekocrGradio/gradio_app/outputs/ocr_20251029_124738.md
+2025-10-29 12:47:38,316 - __main__ - INFO - OCR推理流程完成
+2025-10-29 12:47:38,316 - __main__ - INFO - ============================================================
+2025-10-29 12:48:29,867 - __main__ - INFO - 
+============================================================
+2025-10-29 12:48:29,867 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:48:29,868 - __main__ - INFO - ============================================================
+2025-10-29 12:48:29,868 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:48:29,869 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:48:29,870 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:48:29,870 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:48:29,870 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:48:29,870 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:48:29,870 - modules.image_processor - INFO - 分辨率模式: Large -> base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:48:29,871 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:48:29,871 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 12:48:29,871 - modules.ocr_engine - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:48:29,871 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 12:48:29,871 - modules.ocr_engine - INFO - 分辨率参数: base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:48:29,877 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmp2fdjkq2z.jpg
+2025-10-29 12:48:29,877 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpwlofefdi
+2025-10-29 12:48:29,877 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 12:48:49,098 - modules.ocr_engine - INFO - ✅ 推理完成！
+2025-10-29 12:48:49,098 - modules.ocr_engine - INFO - 推理时间: 19.22秒
+2025-10-29 12:48:49,098 - modules.ocr_engine - INFO - 生成文本长度: 2288字符
+2025-10-29 12:48:49,098 - modules.ocr_engine - INFO - 估算Token数: 572
+2025-10-29 12:48:49,098 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:48:49,099 - modules.result_processor - INFO - 成功提取0个边界框
+2025-10-29 12:48:49,099 - modules.result_processor - INFO - 解析结果: 检测到0个边界框
+2025-10-29 12:48:49,100 - modules.result_processor - INFO - 文本结果已保存至: /Users/mingsun/workspace/deepseekocrGradio/gradio_app/outputs/ocr_20251029_124849.md
+2025-10-29 12:48:49,100 - __main__ - INFO - OCR推理流程完成
+2025-10-29 12:48:49,100 - __main__ - INFO - ============================================================
+2025-10-29 12:49:55,359 - __main__ - INFO - 
+============================================================
+2025-10-29 12:49:55,360 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:49:55,360 - __main__ - INFO - ============================================================
+2025-10-29 12:49:55,360 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:49:55,361 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:49:55,361 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:49:55,361 - modules.prompt_builder - INFO - 使用自定义Prompt: <image>
+总工时为多少？
+2025-10-29 12:49:55,362 - __main__ - INFO - 任务类型: 自定义Prompt
+2025-10-29 12:49:55,362 - __main__ - INFO - Prompt: <image>
+总工时为多少？
+2025-10-29 12:49:55,362 - modules.image_processor - INFO - 分辨率模式: Large -> base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:49:55,364 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:49:55,364 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 12:49:55,364 - modules.ocr_engine - INFO - Prompt: <image>
+总工时为多少？
+2025-10-29 12:49:55,364 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 12:49:55,364 - modules.ocr_engine - INFO - 分辨率参数: base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:49:55,372 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpkdsmtncl.jpg
+2025-10-29 12:49:55,373 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpvoyl43pj
+2025-10-29 12:49:55,373 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 12:50:13,793 - modules.ocr_engine - INFO - ✅ 推理完成！
+2025-10-29 12:50:13,793 - modules.ocr_engine - INFO - 推理时间: 18.42秒
+2025-10-29 12:50:13,793 - modules.ocr_engine - INFO - 生成文本长度: 2125字符
+2025-10-29 12:50:13,793 - modules.ocr_engine - INFO - 估算Token数: 531
+2025-10-29 12:50:13,793 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:50:13,794 - modules.result_processor - INFO - 成功提取0个边界框
+2025-10-29 12:50:13,794 - modules.result_processor - INFO - 解析结果: 检测到0个边界框
+2025-10-29 12:50:13,794 - modules.result_processor - INFO - 文本结果已保存至: /Users/mingsun/workspace/deepseekocrGradio/gradio_app/outputs/ocr_20251029_125013.md
+2025-10-29 12:50:13,794 - __main__ - INFO - OCR推理流程完成
+2025-10-29 12:50:13,794 - __main__ - INFO - ============================================================
+2025-10-29 12:50:33,471 - __main__ - INFO - 
+============================================================
+2025-10-29 12:50:33,471 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:50:33,471 - __main__ - INFO - ============================================================
+2025-10-29 12:50:33,471 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:50:33,472 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:50:33,472 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:50:33,472 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 图像描述
+2025-10-29 12:50:33,472 - __main__ - INFO - 任务类型: 图像描述
+2025-10-29 12:50:33,472 - __main__ - INFO - Prompt: <image>
+Describe this image in detail.
+2025-10-29 12:50:33,473 - modules.image_processor - INFO - 分辨率模式: Large -> base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:50:33,474 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:50:33,474 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 12:50:33,474 - modules.ocr_engine - INFO - Prompt: <image>
+Describe this image in detail.
+2025-10-29 12:50:33,474 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 12:50:33,474 - modules.ocr_engine - INFO - 分辨率参数: base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:50:33,482 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmprbdssi1v.jpg
+2025-10-29 12:50:33,482 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpw8b34hu9
+2025-10-29 12:50:33,482 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 12:50:47,627 - modules.ocr_engine - INFO - ✅ 推理完成！
+2025-10-29 12:50:47,627 - modules.ocr_engine - INFO - 推理时间: 14.14秒
+2025-10-29 12:50:47,627 - modules.ocr_engine - INFO - 生成文本长度: 2381字符
+2025-10-29 12:50:47,627 - modules.ocr_engine - INFO - 估算Token数: 595
+2025-10-29 12:50:47,627 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:50:47,628 - modules.result_processor - INFO - 成功提取0个边界框
+2025-10-29 12:50:47,628 - modules.result_processor - INFO - 解析结果: 检测到0个边界框
+2025-10-29 12:50:47,628 - modules.result_processor - INFO - 文本结果已保存至: /Users/mingsun/workspace/deepseekocrGradio/gradio_app/outputs/ocr_20251029_125047.md
+2025-10-29 12:50:47,628 - __main__ - INFO - OCR推理流程完成
+2025-10-29 12:50:47,628 - __main__ - INFO - ============================================================
+2025-10-29 12:51:06,242 - __main__ - INFO - 
+============================================================
+2025-10-29 12:51:06,242 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 12:51:06,242 - __main__ - INFO - ============================================================
+2025-10-29 12:51:06,242 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 12:51:06,244 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 12:51:06,244 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 12:51:06,244 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 12:51:06,244 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 12:51:06,244 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:51:06,244 - modules.image_processor - INFO - 分辨率模式: Large -> base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:51:06,246 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:51:06,246 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 12:51:06,246 - modules.ocr_engine - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 12:51:06,246 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 12:51:06,246 - modules.ocr_engine - INFO - 分辨率参数: base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 12:51:06,253 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpolwajevo.jpg
+2025-10-29 12:51:06,253 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmp0mzhq7ky
+2025-10-29 12:51:06,254 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 12:51:26,345 - modules.ocr_engine - INFO - ✅ 推理完成！
+2025-10-29 12:51:26,345 - modules.ocr_engine - INFO - 推理时间: 20.09秒
+2025-10-29 12:51:26,346 - modules.ocr_engine - INFO - 生成文本长度: 2288字符
+2025-10-29 12:51:26,346 - modules.ocr_engine - INFO - 估算Token数: 572
+2025-10-29 12:51:26,346 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 12:51:26,347 - modules.result_processor - INFO - 成功提取0个边界框
+2025-10-29 12:51:26,347 - modules.result_processor - INFO - 解析结果: 检测到0个边界框
+2025-10-29 12:51:26,347 - modules.result_processor - INFO - 文本结果已保存至: /Users/mingsun/workspace/deepseekocrGradio/gradio_app/outputs/ocr_20251029_125126.md
+2025-10-29 12:51:26,347 - __main__ - INFO - OCR推理流程完成
+2025-10-29 12:51:26,347 - __main__ - INFO - ============================================================
+2025-10-29 13:37:53,483 - __main__ - INFO - 
+============================================================
+2025-10-29 13:37:53,483 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 13:37:53,484 - __main__ - INFO - ============================================================
+2025-10-29 13:37:53,484 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 13:37:53,485 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 13:37:53,485 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 13:37:53,485 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 13:37:53,485 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 13:37:53,485 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 13:37:53,485 - modules.image_processor - INFO - 分辨率模式: Large -> base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 13:37:53,487 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 13:37:53,487 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 13:37:53,487 - modules.ocr_engine - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 13:37:53,487 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 13:37:53,487 - modules.ocr_engine - INFO - 分辨率参数: base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 13:37:53,496 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmp__wsq6yx.jpg
+2025-10-29 13:37:53,497 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpsb51e_6b
+2025-10-29 13:37:53,497 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 13:38:12,880 - modules.ocr_engine - INFO - ✅ 推理完成！
+2025-10-29 13:38:12,880 - modules.ocr_engine - INFO - 推理时间: 19.38秒
+2025-10-29 13:38:12,881 - modules.ocr_engine - INFO - 生成文本长度: 2288字符
+2025-10-29 13:38:12,881 - modules.ocr_engine - INFO - 估算Token数: 572
+2025-10-29 13:38:12,881 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 13:38:12,882 - modules.result_processor - INFO - 成功提取0个边界框
+2025-10-29 13:38:12,882 - modules.result_processor - INFO - 解析结果: 检测到0个边界框
+2025-10-29 13:38:12,882 - modules.result_processor - INFO - 文本结果已保存至: /Users/mingsun/workspace/deepseekocrGradio/gradio_app/outputs/ocr_20251029_133812.md
+2025-10-29 13:38:12,882 - __main__ - INFO - OCR推理流程完成
+2025-10-29 13:38:12,882 - __main__ - INFO - ============================================================
+2025-10-29 13:41:20,483 - __main__ - INFO - ============================================================
+2025-10-29 13:41:20,483 - __main__ - INFO - 启动DeepSeek-OCR Gradio应用
+2025-10-29 13:41:20,483 - __main__ - INFO - ============================================================
+2025-10-29 13:41:20,483 - __main__ - INFO - ============================================================
+2025-10-29 13:41:20,483 - __main__ - INFO - 初始化DeepSeek-OCR应用组件
+2025-10-29 13:41:20,483 - __main__ - INFO - ============================================================
+2025-10-29 13:41:20,483 - __main__ - INFO - 1. 初始化模型管理器...
+2025-10-29 13:41:20,483 - modules.model_manager - INFO - 强制使用 CPU 设备（Mac M2 上 MPS 存在兼容性问题）
+2025-10-29 13:41:20,483 - modules.model_manager - INFO - 模型管理器初始化完成
+2025-10-29 13:41:20,483 - modules.model_manager - INFO - 模型名称: deepseek-ai/DeepSeek-OCR
+2025-10-29 13:41:20,483 - modules.model_manager - INFO - 设备: cpu
+2025-10-29 13:41:20,483 - modules.model_manager - INFO - 数据类型: torch.float32
+2025-10-29 13:41:20,483 - __main__ - INFO - 2. 初始化图像处理器...
+2025-10-29 13:41:20,483 - modules.image_processor - INFO - 图像处理器初始化完成
+2025-10-29 13:41:20,483 - __main__ - INFO - 3. 初始化结果处理器...
+2025-10-29 13:41:20,483 - modules.result_processor - INFO - 结果处理器初始化完成
+2025-10-29 13:41:20,483 - __main__ - INFO - ✅ 组件初始化完成
+2025-10-29 13:41:20,527 - __main__ - INFO - 启动Gradio服务...
+2025-10-29 13:41:20,581 - httpx - INFO - HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2025-10-29 13:41:20,612 - httpx - INFO - HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+2025-10-29 13:41:22,551 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2025-10-29 13:41:44,199 - __main__ - INFO - 
+============================================================
+2025-10-29 13:41:44,199 - __main__ - INFO - 开始OCR推理流程
+2025-10-29 13:41:44,200 - __main__ - INFO - ============================================================
+2025-10-29 13:41:44,200 - modules.image_processor - INFO - 图像验证通过: 2918x614, 格式: None, 模式: RGB
+2025-10-29 13:41:44,202 - modules.image_processor - INFO - 已处理EXIF旋转信息
+2025-10-29 13:41:44,202 - modules.image_processor - INFO - 图像预处理完成: (2918, 614)
+2025-10-29 13:41:44,202 - modules.prompt_builder - INFO - 使用预定义Prompt模板: 文档转Markdown
+2025-10-29 13:41:44,202 - __main__ - INFO - 任务类型: 文档转Markdown
+2025-10-29 13:41:44,202 - __main__ - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 13:41:44,202 - modules.image_processor - INFO - 分辨率模式: Large -> base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 13:41:44,203 - __main__ - INFO - 开始加载模型...
+2025-10-29 13:41:44,203 - modules.model_manager - INFO - 开始加载分词器...
+2025-10-29 13:41:45,088 - modules.model_manager - INFO - 分词器加载成功
+2025-10-29 13:41:45,088 - modules.model_manager - INFO - 开始加载模型...
+2025-10-29 13:41:50,283 - modules.model_manager - INFO - 模型加载成功
+2025-10-29 13:41:50,303 - modules.model_manager - INFO - 转换模型数据类型为 torch.float32...
+2025-10-29 13:41:50,315 - modules.model_manager - INFO - 所有模型参数已转换为 float32
+2025-10-29 13:41:50,315 - modules.model_manager - INFO - 将模型移动到 cpu 设备...
+2025-10-29 13:41:50,326 - modules.model_manager - INFO - 模型设备和数据类型设置完成
+2025-10-29 13:41:50,326 - modules.model_manager - INFO - ✅ 模型加载完成！
+2025-10-29 13:41:50,326 - __main__ - INFO - 模型加载完成
+2025-10-29 13:41:50,326 - modules.ocr_engine - INFO - OCR推理引擎初始化完成
+2025-10-29 13:41:50,327 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 13:41:50,327 - modules.ocr_engine - INFO - 开始OCR推理
+2025-10-29 13:41:50,327 - modules.ocr_engine - INFO - Prompt: <image>
+<|grounding|>Convert the document to markdown.
+2025-10-29 13:41:50,327 - modules.ocr_engine - INFO - 图像尺寸: (2918, 614)
+2025-10-29 13:41:50,327 - modules.ocr_engine - INFO - 分辨率参数: base_size=1280, image_size=1280, crop_mode=False
+2025-10-29 13:41:50,332 - modules.ocr_engine - INFO - 临时图像保存至: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmp6mgncpvs.jpg
+2025-10-29 13:41:50,333 - modules.ocr_engine - INFO - 临时输出目录: /var/folders/88/nj0s9r151z96jcvkl6yhn3sc0000gn/T/tmpqrod0uru
+2025-10-29 13:41:50,333 - modules.ocr_engine - INFO - 调用模型推理...
+2025-10-29 13:42:09,394 - modules.ocr_engine - INFO - ✅ 推理完成！
+2025-10-29 13:42:09,394 - modules.ocr_engine - INFO - 推理时间: 19.06秒
+2025-10-29 13:42:09,394 - modules.ocr_engine - INFO - 生成文本长度: 2288字符
+2025-10-29 13:42:09,394 - modules.ocr_engine - INFO - 估算Token数: 572
+2025-10-29 13:42:09,394 - modules.ocr_engine - INFO - ============================================================
+2025-10-29 13:42:09,395 - modules.result_processor - INFO - 成功提取0个边界框
+2025-10-29 13:42:09,395 - modules.result_processor - INFO - 解析结果: 检测到0个边界框
+2025-10-29 13:42:09,395 - modules.result_processor - INFO - 文本结果已保存至: /Users/mingsun/workspace/deepseekocrGradio/gradio_app/outputs/ocr_20251029_134209.md
+2025-10-29 13:42:09,395 - __main__ - INFO - OCR推理流程完成
+2025-10-29 13:42:09,395 - __main__ - INFO - ============================================================
